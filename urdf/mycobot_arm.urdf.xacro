@@ -1,0 +1,505 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+    <!-- ===== myCobot 280 M5 Arm & Adaptive Gripper ===== -->
+    <!-- Joint 1 / Base Servo -->
+    <link name="joint1">
+        <inertial>
+            <origin xyz="0.0 0.0 0.03" rpy="0 0 0"/>
+            <mass value="0.15"/>
+            <inertia ixx="0.00015" ixy="0" ixz="0" iyy="0.00015" iyz="0" izz="0.00015"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/joint1.dae"/>
+            </geometry>
+            <origin xyz="0.0 0 0" rpy="0 0 -1.570796325"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.065" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.032" length="0.08"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="joint2_to_joint1" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-2.9321" upper="2.9321" velocity="2.0"/>
+        <parent link="joint1"/>
+        <child link="joint2"/>
+        <origin xyz="0 0 0.13156" rpy="0 0 0"/>
+        <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+
+    <!-- Joint 2 -->
+    <link name="joint2">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.15"/>
+            <inertia ixx="0.00015" ixy="0" ixz="0" iyy="0.00015" iyz="0" izz="0.00015"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/joint2.dae"/>
+            </geometry>
+            <origin xyz="0.0 0 -0.06096" rpy="0 0 -1.570796325"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 -0.02" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.022" length="0.036"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="joint3_to_joint2" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-2.4434" upper="2.4434" velocity="2.0"/>
+        <parent link="joint2"/>
+        <child link="joint3"/>
+        <origin xyz="0 0 0" rpy="0 1.570796325 -1.570796325"/>
+        <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+
+    <!-- Joint 3 -->
+    <link name="joint3">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.12"/>
+            <inertia ixx="0.00012" ixy="0" ixz="0" iyy="0.00012" iyz="0" izz="0.00012"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/joint3.dae"/>
+            </geometry>
+            <origin xyz="0.0 0 0.03256" rpy="0 -1.570796325 0"/>
+        </visual>
+        <collision>
+            <origin xyz="-0.055 0.0 0.03" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.075 0.032 0.032"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="joint4_to_joint3" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-2.6179" upper="2.6179" velocity="2.0"/>
+        <parent link="joint3"/>
+        <child link="joint4"/>
+        <origin xyz="-0.1104 0 0" rpy="0 0 0"/>
+        <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+
+    <!-- Joint 4 -->
+    <link name="joint4">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.10"/>
+            <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/joint4.dae"/>
+            </geometry>
+            <origin xyz="0.0 0 0.03056" rpy="0 -1.570796325 0"/>
+        </visual>
+        <collision>
+            <origin xyz="-0.048 0.0 0.03" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.068 0.03 0.03"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="joint5_to_joint4" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-2.6179" upper="2.6179" velocity="2.0"/>
+        <parent link="joint4"/>
+        <child link="joint5"/>
+        <origin xyz="-0.096 0 0.06462" rpy="0 0 -1.570796325"/>
+        <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+
+    <!-- Joint 5 -->
+    <link name="joint5">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.10"/>
+            <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/joint5.dae"/>
+            </geometry>
+            <origin xyz="0.0 0 -0.03356" rpy="-1.570796325 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 -0.036 -0.015" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.028 0.048 0.028"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="joint6_to_joint5" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-2.7052" upper="2.7925" velocity="2.0"/>
+        <parent link="joint5"/>
+        <child link="joint6"/>
+        <origin xyz="0 -0.07318 0" rpy="1.570796325 -1.570796325 0"/>
+        <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+
+    <!-- Joint 6 -->
+    <link name="joint6">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.05"/>
+            <inertia ixx="0.00005" ixy="0" ixz="0" iyy="0.00005" iyz="0" izz="0.00005"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/joint6.dae"/>
+            </geometry>
+            <origin xyz="0.0 0 -0.038" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.02 -0.01" rpy="1.570796325 0 0"/>
+            <geometry>
+                <cylinder radius="0.016" length="0.028"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="joint6output_to_joint6" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-3.14159" upper="3.14159" velocity="2.0"/>
+        <parent link="joint6"/>
+        <child link="joint6_flange"/>
+        <origin xyz="0 0.0456 0" rpy="-1.570796325 0 0"/>
+        <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+
+    <!-- Flange (Joint 7) -->
+    <link name="joint6_flange">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.03"/>
+            <inertia ixx="0.00002" ixy="0" ixz="0" iyy="0.00002" iyz="0" izz="0.00002"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/joint7.dae"/>
+            </geometry>
+            <origin xyz="0.0 0 -0.012" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.0 0.01" rpy="0 0 0"/>
+            <geometry>
+                <cylinder radius="0.016" length="0.012"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- ===== Adaptive Gripper ===== -->
+    <joint name="joint6output_to_gripper_base" type="fixed">
+        <parent link="joint6_flange"/>
+        <child link="gripper_base"/>
+        <origin xyz="0 0 0.034" rpy="1.570796325 0 0"/>
+    </joint>
+
+    <link name="gripper_base">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.05"/>
+            <inertia ixx="0.00003" ixy="0" ixz="0" iyy="0.00003" iyz="0" izz="0.00003"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/gripper_base.dae"/>
+            </geometry>
+            <origin xyz="0.0 0 -0.012" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.01 0.0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.028 0.018 0.018"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Gripper Main Actuated Joint (Left 3) -->
+    <joint name="gripper_controller" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-0.74" upper="0.15" velocity="2.0"/>
+        <parent link="gripper_base"/>
+        <child link="gripper_left3"/>
+        <origin xyz="-0.012 0.005 0" rpy="0 0 0"/>
+        <dynamics damping="0.05" friction="0.02"/>
+    </joint>
+
+    <link name="gripper_left3">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.005"/>
+            <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000002" iyz="0" izz="0.000002"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/gripper_left3.dae"/>
+            </geometry>
+            <origin xyz="0.012 0.0025 -0.012" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="-0.012 0.008 0.0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.014 0.008 0.008"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Gripper Mimic Joint: Left 2 -->
+    <joint name="gripper_base_to_gripper_left2" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-0.8" upper="0.5" velocity="2.0"/>
+        <parent link="gripper_base"/>
+        <child link="gripper_left2"/>
+        <origin xyz="-0.005 0.027 0" rpy="0 0 0"/>
+        <mimic joint="gripper_controller" multiplier="1.0" offset="0"/>
+        <dynamics damping="0.05" friction="0.02"/>
+    </joint>
+
+    <link name="gripper_left2">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.005"/>
+            <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000002" iyz="0" izz="0.000002"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/gripper_left2.dae"/>
+            </geometry>
+            <origin xyz="0.005 -0.0195 -0.012" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="-0.01 0.008 0.0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.014 0.008 0.008"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Gripper Mimic Joint: Left 1 -->
+    <joint name="gripper_left3_to_gripper_left1" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-0.5" upper="0.5" velocity="2.0"/>
+        <parent link="gripper_left3"/>
+        <child link="gripper_left1"/>
+        <origin xyz="-0.027 0.016 0" rpy="0 0 0"/>
+        <mimic joint="gripper_controller" multiplier="-1.0" offset="0"/>
+        <dynamics damping="0.05" friction="0.02"/>
+    </joint>
+
+    <link name="gripper_left1">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.005"/>
+            <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000002" iyz="0" izz="0.000002"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/gripper_left1.dae"/>
+            </geometry>
+            <origin xyz="0.039 -0.0133 -0.012" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.015 0.0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.008 0.022 0.008"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Gripper Mimic Joint: Right 3 -->
+    <joint name="gripper_base_to_gripper_right3" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-0.15" upper="0.7" velocity="2.0"/>
+        <parent link="gripper_base"/>
+        <child link="gripper_right3"/>
+        <origin xyz="0.012 0.005 0" rpy="0 0 0"/>
+        <mimic joint="gripper_controller" multiplier="-1.0" offset="0"/>
+        <dynamics damping="0.05" friction="0.02"/>
+    </joint>
+
+    <link name="gripper_right3">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.005"/>
+            <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000002" iyz="0" izz="0.000002"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/gripper_right3.dae"/>
+            </geometry>
+            <origin xyz="-0.012 0.0025 -0.012" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="0.012 0.008 0.0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.014 0.008 0.008"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Gripper Mimic Joint: Right 2 -->
+    <joint name="gripper_base_to_gripper_right2" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-0.5" upper="0.8" velocity="2.0"/>
+        <parent link="gripper_base"/>
+        <child link="gripper_right2"/>
+        <origin xyz="0.005 0.027 0" rpy="0 0 0"/>
+        <mimic joint="gripper_controller" multiplier="-1.0" offset="0"/>
+        <dynamics damping="0.05" friction="0.02"/>
+    </joint>
+
+    <link name="gripper_right2">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.005"/>
+            <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000002" iyz="0" izz="0.000002"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/gripper_right2.dae"/>
+            </geometry>
+            <origin xyz="-0.005 -0.0195 -0.012" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="0.01 0.008 0.0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.014 0.008 0.008"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- Gripper Mimic Joint: Right 1 -->
+    <joint name="gripper_right3_to_gripper_right1" type="revolute">
+        <axis xyz="0 0 1"/>
+        <limit effort="10.0" lower="-0.5" upper="0.5" velocity="2.0"/>
+        <parent link="gripper_right3"/>
+        <child link="gripper_right1"/>
+        <origin xyz="0.027 0.016 0" rpy="0 0 0"/>
+        <mimic joint="gripper_controller" multiplier="1.0" offset="0"/>
+        <dynamics damping="0.05" friction="0.02"/>
+    </joint>
+
+    <link name="gripper_right1">
+        <inertial>
+            <origin xyz="0.0 0.0 0.0" rpy="0 0 0"/>
+            <mass value="0.005"/>
+            <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000002" iyz="0" izz="0.000002"/>
+        </inertial>
+        <visual>
+            <geometry>
+                <mesh filename="file://$(find limo_ppe)/meshes/mycobot/gripper_right1.dae"/>
+            </geometry>
+            <origin xyz="-0.039 -0.0133 -0.012" rpy="0 0 0"/>
+        </visual>
+        <collision>
+            <origin xyz="0.0 0.015 0.0" rpy="0 0 0"/>
+            <geometry>
+                <box size="0.008 0.022 0.008"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <!-- ===== Gazebo Harmonic Native Arm Controllers ===== -->
+    <gazebo>
+        <!-- Joint 1 Position Controller -->
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>joint2_to_joint1</joint_name>
+            <topic>/arm/joint1/cmd_pos</topic>
+            <use_velocity_commands>true</use_velocity_commands>
+            <p_gain>5.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>0.0</d_gain>
+            <cmd_min>-2.0</cmd_min>
+            <cmd_max>2.0</cmd_max>
+        </plugin>
+
+        <!-- Joint 2 Position Controller -->
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>joint3_to_joint2</joint_name>
+            <topic>/arm/joint2/cmd_pos</topic>
+            <use_velocity_commands>true</use_velocity_commands>
+            <p_gain>5.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>0.0</d_gain>
+            <cmd_min>-2.0</cmd_min>
+            <cmd_max>2.0</cmd_max>
+        </plugin>
+
+        <!-- Joint 3 Position Controller -->
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>joint4_to_joint3</joint_name>
+            <topic>/arm/joint3/cmd_pos</topic>
+            <use_velocity_commands>true</use_velocity_commands>
+            <p_gain>5.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>0.0</d_gain>
+            <cmd_min>-2.0</cmd_min>
+            <cmd_max>2.0</cmd_max>
+        </plugin>
+
+        <!-- Joint 4 Position Controller -->
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>joint5_to_joint4</joint_name>
+            <topic>/arm/joint4/cmd_pos</topic>
+            <use_velocity_commands>true</use_velocity_commands>
+            <p_gain>5.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>0.0</d_gain>
+            <cmd_min>-2.0</cmd_min>
+            <cmd_max>2.0</cmd_max>
+        </plugin>
+
+        <!-- Joint 5 Position Controller -->
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>joint6_to_joint5</joint_name>
+            <topic>/arm/joint5/cmd_pos</topic>
+            <use_velocity_commands>true</use_velocity_commands>
+            <p_gain>5.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>0.0</d_gain>
+            <cmd_min>-2.0</cmd_min>
+            <cmd_max>2.0</cmd_max>
+        </plugin>
+
+        <!-- Joint 6 Position Controller -->
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>joint6output_to_joint6</joint_name>
+            <topic>/arm/joint6/cmd_pos</topic>
+            <use_velocity_commands>true</use_velocity_commands>
+            <p_gain>5.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>0.0</d_gain>
+            <cmd_min>-2.0</cmd_min>
+            <cmd_max>2.0</cmd_max>
+        </plugin>
+
+        <!-- Gripper Controller -->
+        <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+            <joint_name>gripper_controller</joint_name>
+            <topic>/arm/gripper/cmd_pos</topic>
+            <use_velocity_commands>true</use_velocity_commands>
+            <p_gain>5.0</p_gain>
+            <i_gain>0.0</i_gain>
+            <d_gain>0.0</d_gain>
+            <cmd_min>-2.0</cmd_min>
+            <cmd_max>2.0</cmd_max>
+        </plugin>
+    </gazebo>
+
+</robot>
